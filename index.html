@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floor Call | Live Casino Operations & Incident Response Simulator</title>
+<meta name="description" content="An independent, scenario-based learning simulator exploring live casino operations, incident response, player protection and operational judgement.">
+<meta name="theme-color" content="#0e2a22">
+<style>
+:root{--bg:#0e2a22;--card:#f7f3e8;--ink:#14201c;--mute:#55645e;--gold:#e8b44c;--ok:#1d6b43;--no:#a3342b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#194638 0%,var(--bg) 58%);color:var(--card);font:16px/1.55 system-ui,sans-serif}
+button{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+a{color:inherit}
+header{margin-bottom:20px}
+.brandline{display:flex;align-items:center;gap:9px;letter-spacing:.12em;text-transform:uppercase;font-size:11px;font-weight:800;color:var(--gold)}
+.brandmark{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px #e8b44c22}
+.lede{max-width:48ch;color:#e5e8e3}
+.pill{display:inline-block;border:1px solid #e8b44c77;border-radius:999px;padding:4px 9px;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.panel{background:#ffffff0b;border:1px solid #ffffff20;border-radius:14px;padding:15px;margin-top:16px}
+.panel h2{margin:0 0 8px;font-size:18px}
+.panel p{margin:6px 0;color:#e5e8e3}
+.actions{display:grid;gap:10px}
+footer{margin-top:26px;padding-top:15px;border-top:1px solid #ffffff25;color:#d6ded8;font-size:12px}
+small{display:block;margin-top:24px;opacity:.9}
+@media(min-width:700px){main{padding-top:40px}h1{font-size:56px}.card{padding:22px}}
+@media(prefers-reduced-motion:no-preference){button{transition:transform .12s ease,border-color .12s ease,background .12s ease}button:hover{transform:translateY(-1px)}}
+
+main{max-width:560px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:44px;line-height:1;margin:16px 0 8px;font-family:Georgia,serif}
+.tag{color:var(--gold);font-weight:700;font-size:14px}
+.card{background:var(--card);color:var(--ink);border-radius:14px;padding:18px;margin-top:16px}
+.card h2{margin:4px 0 14px;font-size:19px;line-height:1.4}
+.card .tag{color:var(--mute)}
+button{font:inherit;cursor:pointer;border-radius:10px;min-height:48px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border:2px solid #d5cfbf;padding:12px 14px;margin-top:10px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:#e3f2e8}
+.opt.no{border-color:var(--no);background:#f9e5e2}
+.go{background:var(--gold);color:var(--ink);border:0;font-weight:700;width:100%;margin-top:16px;padding:12px}
+.fb{margin-top:14px;border-top:1px solid #d5cfbf;padding-top:12px}
+.bar{height:6px;background:#ffffff26;border-radius:3px;margin-top:16px}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:3px}
+.score{font:700 64px/1 Georgia,serif;margin:8px 0}
+textarea{width:100%;min-height:96px;margin-top:12px;font:inherit;padding:10px;border-radius:8px}
+small{display:block;margin-top:24px;opacity:.8}
+.role strong,.role span{display:block}
+.role span{color:var(--mute);font-size:14px}
+.back{background:none;border:1px solid var(--gold);color:var(--gold);padding:8px 14px;margin-bottom:16px}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite" aria-label="Floor Call interactive simulator"><noscript><p>This interactive simulator requires JavaScript to run. Please enable JavaScript in your browser.</p></noscript></main>
+<script>
+const T={'Dealer':[["Procedure", "You expose a card that should have stayed face down.", ["Stop, keep the card visible and call your supervisor", "Turn it back quickly and continue", "Explain to chat and decide the outcome yourself"], 0, "Do not hide or decide an error alone. Make it visible and let procedure settle it."], ["Chat conduct", "A player insults you repeatedly after losing.", ["Stay neutral and flag it for moderation", "Answer with a joke at their expense", "Ignore it all shift and tell nobody"], 0, "Calm conduct protects you and the table. Moderators need to know."], ["Integrity", "A player asks in chat for your personal social media.", ["Politely decline and report it if it continues", "Share it after your shift", "Hint at your username"], 0, "Keep a clear boundary between players and your private life."], ["Fairness", "You are unsure whether bets closed before you drew.", ["Pause and ask for a supervisor review", "Carry on as if all is well", "Ask players in chat what they saw"], 0, "Doubt is a reason to verify, using records instead of opinions."], ["Wellbeing", "You feel unwell and your focus is slipping mid-shift.", ["Signal your supervisor for relief", "Push through to avoid letting the team down", "Leave the table without a word"], 0, "Asking early protects the game and you."], ["Player protection", "A player says they are chasing losses with borrowed money.", ["Alert the responsible team using your studio's signal", "Encourage them to win it back", "Give your own financial advice on air"], 0, "Dealers notice and escalate. Trained staff follow up."]],
+'Floor Supervisor':[
+["Game integrity","A dealer draws one card too many mid-round. Bets are closed.",["Slide the card back and carry on","Pause the game, tell players and run the misdeal procedure","Let the dealer decide who gets the card"],1,"Stop before the error compounds. A visible, documented correction protects players, the dealer and the studio."],
+["Game integrity","The roulette ball leaves the wheel during a spin.",["Announce no spin, secure the ball, have it checked and log it","Put it in the nearest pocket","Quietly spin again"],0,"No valid result exists. Say so clearly, check the equipment and record it."],
+["Technology","The stream freezes while a round is open.",["Keep dealing so the table does not fall behind","Restart everything and move on","Hold the game, preserve footage, escalate to tech and settle by the house rules"],2,"Players must be treated according to published rules, and the evidence is needed to do that."],
+["Technology","The screen shows a different card from the one on the table.",["Trust the screen","Pause, verify on video, escalate, correct by procedure and log it","Swap the physical card to match"],1,"A mismatch needs verification. Never alter the table to fit the system."],
+["People","A new dealer makes a third error in 20 minutes and looks rattled.",["Correct them sharply on air","Ignore it until the monthly review","Arrange relief, check in privately, coach and record the pattern"],2,"Protect the game first, then the person. Patterns point to training gaps."],
+["Player protection","A player types: \"I'm 16 lol, deal faster.\"",["Escalate at once under the underage procedure and log it","Assume it is a joke","Have the dealer debate their age on air"],0,"Treat every age claim as real until the responsible team has checked it."],
+["Player protection","A player types: \"That was my rent. I can't stop.\"",["Wish them better luck","Escalate to the player safety team now and keep the table response calm and neutral","Mute them and continue"],1,"This is a sign of possible harm. It needs trained follow-up, quickly."],
+["Integrity","You spot a personal phone beside a dealer at a live table.",["Wait until the shift ends","Post about it in the team chat","Act now: relieve the dealer, secure the area, report it and log the facts"],2,"Devices at a table are a serious integrity risk. Record facts, not assumptions."]],
+"Floor Manager":[["Staffing", "Two dealers call in absent an hour before peak.", ["Prioritise tables, protect breaks, call cover and tell operations", "Cancel all breaks", "Open every table and hope cover arrives"], 0, "Cutting breaks trades a staffing problem for an error problem."], ["Disputes", "A dealer and supervisor disagree about a settled round.", ["Preserve footage and logs, then review against house rules", "Back the more senior person", "Back whoever tells it first"], 0, "Evidence and published rules decide disputes."], ["Patterns", "Errors rise on one table across three shifts.", ["Compare logs, equipment, staffing and training before acting", "Discipline the latest dealer", "Wait for the monthly report"], 0, "A pattern may have a shared cause."], ["Integrity", "A supervisor reports unusual familiarity between a dealer and a player.", ["Escalate confidentially to integrity and preserve records", "Question the dealer in front of the team", "Dismiss it as chat"], 0, "Protect the evidence and the people until it is reviewed."], ["Handover", "Your shift ends with an incident still open.", ["Hand over facts, actions taken, owner and next step", "Mention it in passing", "Close it so the next shift starts clean"], 0, "An open incident needs a named owner."], ["Culture", "A trainee hid a small mistake because they feared blame.", ["Correct the record, coach them and make early reporting safe", "Make an example of them", "Overlook the hidden report"], 0, "People report sooner when reporting is handled fairly."]],
+"IT and Studio Tech":[["Outage", "Video fails on several tables at once.", ["Open one major incident, pause affected games and trace the shared cause", "Reboot each table separately without logging", "Wait for player complaints"], 0, "Shared symptoms suggest a shared dependency. Coordinate once."], ["Data", "A card scanner gives intermittent wrong reads.", ["Remove it from service, keep logs, replace and test", "Leave it live and ask dealers to watch", "Clear the logs and restart"], 0, "Unreliable result capture should not stay live."], ["Change", "An urgent update is ready during peak hours.", ["Assess risk, get approval and keep a rollback plan", "Deploy quietly to all tables", "Test it on a live table"], 0, "Urgent changes still need control."], ["Security", "An unknown device appears on the studio network.", ["Isolate it, preserve evidence and escalate to security", "Unplug it and throw it away", "Monitor it for a week without telling anyone"], 0, "Contain first and keep what investigators need."], ["Access", "A staff member asks to borrow your admin login.", ["Refuse and arrange properly approved access", "Share it for ten minutes", "Write it on the desk"], 0, "Shared logins destroy accountability."], ["Recovery", "Service is restored after an outage.", ["Verify results and recordings, confirm with operations, then log the cause", "Close the ticket at once", "Reopen tables before any checks"], 0, "Restored video does not prove the game data is right."]],
+"Operations Manager":[["Continuity", "Power instability threatens the evening peak.", ["Activate the continuity plan, confirm backup capacity and set pause triggers", "Wait until the power fails", "Run every table at maximum"], 0, "Decide thresholds before the pressure arrives."], ["Metrics", "Table uptime is on target but corrections are climbing.", ["Investigate quality causes alongside uptime", "Report uptime only", "Set a target of zero logged corrections"], 0, "A single metric can hide risk. Punishing logs hides it further."], ["Escalation", "A serious incident may need regulator notification.", ["Bring in compliance at once with a factual timeline", "Wait until the investigation is finished", "Leave it to the shift team"], 0, "Notification deadlines can be short. Compliance should judge them early."], ["Vendors", "A supplier's fault has recurred three times.", ["Escalate formally with evidence, agree a fix date and a fallback", "Raise it informally again", "Stop logging it"], 0, "Recurring faults need ownership and a contingency."], ["Training", "New dealers are being rushed onto tables to meet demand.", ["Keep sign-off standards and adjust the schedule or table count", "Skip final assessment", "Let supervisors fix gaps live"], 0, "Capacity should follow competence."], ["Learning", "An incident review points to an unclear procedure.", ["Revise it, assign an owner, retrain and check it worked", "File the report", "Remind staff to be careful"], 0, "A review matters when the control changes."]],
+"General Manager":[["Pressure", "A client wants a table reopened before checks are complete.", ["Hold it, give a clear update and a realistic time", "Reopen to protect the relationship", "Say checks are complete"], 0, "Trust depends on accurate updates and finished checks."], ["Disclosure", "An internal report suggests results were affected last week.", ["Preserve evidence and involve compliance and legal immediately", "Fix it quietly", "Wait to see if players complain"], 0, "Potential integrity failures need prompt, independent review."], ["Investment", "Budget allows one fix this quarter.", ["Fund the highest rated risk using incident evidence", "Refresh the studio branding", "Split it so every team gets a little"], 0, "Spend where evidence shows the greatest exposure."], ["Culture", "Reported incidents drop sharply after a new penalty rule.", ["Check whether people have stopped reporting", "Celebrate the improvement", "Increase the penalties"], 0, "Fewer reports can mean less visibility."], ["Market entry", "The company plans to enter a new market.", ["Confirm legal permission and licensing before launch work goes live", "Launch and license later", "Copy another market's rules"], 0, "Permission and local requirements come first."], ["Crisis", "A clip of a studio error spreads on social media.", ["Verify facts, protect staff, respond honestly and review the control", "Blame the dealer publicly", "Deny it before checking"], 0, "Facts first. Staff should not be sacrificed for speed."]]};
+const app=document.getElementById('app');
+let role,Q,n,score,missed,best={};
+try{best=JSON.parse(localStorage.getItem('fc-best'))||{}}catch(e){}
+const foot='<footer><strong>Independent learning project</strong><br>Fictional scenarios for discussion and skills development. This simulator is not a formal competency assessment, certification, compliance opinion or substitute for an operator\'s approved procedures, applicable law or trained supervisory judgement. Not affiliated with or endorsed by any employer, casino operator or regulator. Progress is stored locally in this browser; no account is required and scores are not sent to a server.<br><br><strong>Created by Jason Riley</strong><br>Live Casino Operations · Floor Supervision · Training & Development<br><span class="pill">Independent portfolio project</span></footer>';
+function el(h){app.innerHTML=h+foot;window.scrollTo(0,0)}
+function home(){const names=Object.keys(T),done=names.filter(k=>k in best).length;
+el('<header><div class="brandline"><span class="brandmark"></span> Independent operational learning project</div><h1>Floor Call</h1><div class="pill">Live Casino Operations & Incident Response Simulator</div><p class="lede">A scenario-based learning experience exploring operational judgement, incident escalation, player protection and team supervision across live casino environments.</p></header><section class="panel"><h2>Choose your role</h2><p>Read each situation, choose your first action and review the learning point. Scenarios are fictional and designed for discussion, not formal assessment.</p><p class="tag">'+done+' of '+names.length+' roles completed</p><div class="bar" role="progressbar" aria-label="Roles completed" aria-valuemin="0" aria-valuemax="'+names.length+'" aria-valuenow="'+done+'"><i style="width:'+(done/names.length*100)+'%"></i></div></section><div id="roles" class="actions"></div><section class="panel"><h2>About this project</h2><p>Floor Call was created by Jason Riley, drawing on experience in live casino operations, floor supervision and training. It explores how teams can recognise issues early, protect game integrity, communicate clearly and escalate concerns through the appropriate channels.</p><p><strong>Important:</strong> Actual decisions must follow the relevant operator procedures, local law and the direction of authorised personnel.</p></section>');
+names.forEach(k=>{const b=document.createElement('button');b.className='opt role';b.innerHTML='<strong></strong><span></span>';
+b.querySelector('strong').textContent=k;b.querySelector('span').textContent=T[k].length+' calls'+(k in best?' · best '+best[k]+'/'+T[k].length:'');
+b.onclick=()=>{role=k;start()};document.getElementById('roles').appendChild(b)})}
+function start(){Q=T[role];n=0;score=0;missed=[];ask()}
+function ask(){const q=Q[n];
+el('<button class="back" id="h">All roles</button><div class="tag">'+role+' · call '+(n+1)+' of '+Q.length+'</div><div class="bar"><i style="width:'+(n/Q.length*100)+'%"></i></div><div class="card"><div class="tag">'+q[0]+'</div><h2></h2><div id="o"></div><div id="f" aria-live="polite"></div></div>');
+document.getElementById('h').onclick=home;app.querySelector('h2').textContent=q[1];
+const order=[0,1,2];for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+order.forEach(i=>{const b=document.createElement('button');b.className='opt';b.dataset.i=i;b.textContent=q[2][i];b.onclick=()=>pick(i);document.getElementById('o').appendChild(b)})}
+function pick(i){const q=Q[n],right=i===q[3];
+app.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const k=+b.dataset.i;if(k===q[3])b.classList.add('ok');else if(k===i)b.classList.add('no')});
+if(right)score++;else if(!missed.includes(q[0]))missed.push(q[0]);
+const f=document.getElementById('f');f.className='fb';
+f.innerHTML='<strong>'+(right?'Good call.':'Not the best first move.')+'</strong> '+q[4]+'<button class="go" id="nx">'+(n===Q.length-1?'See my result':'Next call')+'</button>';
+document.getElementById('nx').onclick=()=>{n++;n<Q.length?ask():end()}}
+function end(){const t=Q.length,r=score/t,rank=r===1?'Excellent judgement':r>=.66?'Strong operational understanding':'Further development recommended';
+best[role]=Math.max(score,best[role]||0);try{localStorage.setItem('fc-best',JSON.stringify(best))}catch(e){}
+const msg='I scored '+score+'/'+t+' on the '+role+' track of Floor Call, an independent live casino operations learning simulator. This is a fictional scenario exercise, not a formal competency assessment.';
+el('<div class="tag">'+role+' · learning summary</div><div class="score">'+score+'/'+t+'</div><h2>'+rank+'</h2><p>'+(missed.length?'Topics to revisit: '+missed.join(', ')+'.':'You selected the preferred first response in every scenario.')+'</p><section class="panel"><h2>Remember</h2><p>This score reflects your choices in these fictional scenarios only. It is not a measure of workplace competence, authorisation or certification. Discuss differences with an appropriately qualified supervisor and follow your own studio procedures.</p></section><p>How might your operation approach one of these situations differently? Consider sharing your perspective on LinkedIn.</p><button class="go" id="c">Copy my result</button><div id="s" aria-live="polite"></div><button class="go" id="r">Try this role again</button><button class="go" id="h">Choose another role</button>');
+document.getElementById('r').onclick=start;document.getElementById('h').onclick=home;
+document.getElementById('c').onclick=async()=>{const s=document.getElementById('s');
+try{await navigator.clipboard.writeText(msg);s.textContent='Copied. Paste it into your comment.'}
+catch(e){s.innerHTML='Press and hold to copy:<textarea readonly></textarea>';s.querySelector('textarea').value=msg}}}
+home();
+</script>
+</body>
+</html>
