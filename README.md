@@ -1,85 +1,78 @@
-FLOOR CALL
+<p align="center">
+  <img src="images/banner.png" alt="Floor Call: learning practice for live casino professionals" width="100%">
+</p>
 
-Live Casino Operations & Incident Response Simulator
+<p align="center">
+  <a href="https://jasonrileyprojects.github.io/Floor-Call/"><b>Open Floor Call</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/jason-riley-616112b2/">LinkedIn</a>
+</p>
 
-An independent operational learning and portfolio project by Jason Riley.
+Floor Call is a free learning tool for people who work in live casino and live studio operations. Read a short fictional situation, choose the strongest response, then learn why it works and why the other options are weaker. It practises professional judgement, governance and good conduct. It does not offer any gambling.
 
-Overview
+<p align="center">
+  <img src="images/floor-call-demo.gif" alt="Floor Call walkthrough: choose a role, answer a scenario, see results" width="85%">
+</p>
 
-Floor Call is an interactive, scenario-based learning simulator exploring operational decision-making within live casino environments.
+## What you can do
 
-The project presents fictional workplace scenarios across six operational roles, encouraging users to consider appropriate first responses, escalation procedures, player protection and operational accountability.
+- **Choose from 14 roles**, from Dealer and Game Presenter to Compliance Officer and Human Resources.
+- **Pick a level.** Beginner (understand), Intermediate (apply) or Advanced (evaluate).
+- **Practise or take a timed challenge.** Practice has no clock. Timed challenge gives 45, 60 or 90 seconds a scenario, depending on the level.
+- **Learn from every answer.** Each scenario explains the strongest response, why the alternatives are weaker, and shows its source type.
+- **See your results.** A percentage, a rating, a breakdown by competency and a review of what you missed. Retry only the scenarios you missed.
 
-Operational Areas
+## Roles
 
-Live game integrity and procedural compliance
+| Floor and studio | Management | Risk, compliance and people |
+| --- | --- | --- |
+| Dealer | Floor Manager | AML and KYC Operations |
+| Game Presenter | Shift Manager | Compliance Officer |
+| Floor Supervisor | Operations Manager | Customer Experience and Player Protection |
+| IT and Studio Tech | General Manager | Training and Quality Assurance |
+| | | Risk and Incident Management |
+| | | Human Resources |
 
-Incident identification and escalation
+## Competencies
 
-Player protection and customer experience
+Professional standards · Communication · People development · Quality assurance · Risk awareness · Incident governance · Compliance awareness · Customer protection · Leadership · Data and reporting
 
-Dealer supervision and performance coaching
+## Screenshots
 
-Technology incidents and operational continuity
+<table>
+  <tr>
+    <td width="50%"><img src="images/landing.png" alt="Landing screen with the role list"><br><sub>Landing screen and role list</sub></td>
+    <td width="50%"><img src="images/role.png" alt="Level selection for a role"><br><sub>Choose a level and mode</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="images/scenario.png" alt="A scenario with four possible responses"><br><sub>A scenario with four responses</sub></td>
+    <td width="50%"><img src="images/feedback.png" alt="Feedback explaining the strongest response"><br><sub>Feedback and learning point</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="images/results.png" alt="Results screen with competency breakdown"><br><sub>Results and competency breakdown</sub></td>
+    <td width="50%" align="center"><img src="images/mobile.png" alt="Mobile layout" width="45%"><br><sub>Works on a phone</sub></td>
+  </tr>
+</table>
 
-Management accountability and risk-based decision-making
+## Source labels
 
-Available Roles
+Every scenario shows what kind of source stands behind it:
 
-Dealer
+- **Learning example.** An original fictional exercise written for discussion.
+- **Industry context.** Common practice in the industry. Confirm against your own procedures and current law.
+- **Official source.** Linked to legislation or a regulator.
+- **Requires verification.** Not yet checked against a specific source.
 
-Floor Supervisor
+South African material is the primary reference. International practice is clearly separated from South African requirements.
 
-Floor Manager
+## Notice
 
-IT and Studio Tech
+All scenarios are fictional and written for educational discussion. They are not formal competency assessments, certifications, or legal or compliance advice, and they do not replace an operator's approved procedures, applicable law or authorised professional judgement. This project is not affiliated with or endorsed by any employer, casino operator or regulator. No real customer information or confidential employer material is used. Progress is stored only in your own browser.
 
-Operations Manager
+## Built with
 
-General Manager
+A single self-contained HTML page with no frameworks and no server. It works offline once loaded, and the faint background animation pauses for visitors who have reduced motion switched on.
 
-Features
+---
 
-Interactive multiple-choice scenarios
-
-Role-based learning experiences
-
-Immediate explanatory feedback
-
-Scenario scoring
-
-Review of missed topics
-
-Browser-based progress storage
-
-Mobile-friendly interface
-
-Technology
-
-Built using:
-
-HTML
-
-CSS
-
-JavaScript
-
-Browser localStorage
-
-No account registration or external database is required.
-
-Purpose
-
-The objective is to demonstrate how practical operational experience can be translated into an accessible digital learning concept.
-
-Project Creator
-
-Jason Riley
-
-Live Casino Operations | Floor Supervision | Training & Development
-
-Disclaimer
-
-Floor Call uses fictional scenarios for educational discussion. It is not a formal competency assessment, certification, compliance opinion or substitute for approved operator procedures, applicable legislation or authorised supervisory judgement.
-
-This is an independent portfolio project and is not affiliated with or endorsed by any casino operator, employer or regulator.
+&copy; 2026 Floor Call. All rights reserved. The scenarios and written content may not be copied, republished or sold without permission.
